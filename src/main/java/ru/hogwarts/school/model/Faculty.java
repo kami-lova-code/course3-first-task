@@ -1,7 +1,10 @@
 package ru.hogwarts.school.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Entity
@@ -17,10 +20,22 @@ public class Faculty {
     private String color;
 
 
+    @JsonBackReference
+    @OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Student> students = new HashSet<>();
+
+
     public Faculty() {}
 
+    public Set<Student> getStudents() {
+        return students;
+    }
 
-    public Faculty(String name,String color) {
+    public void setStudents(Set<Student> students) {
+        this.students = students;
+    }
+
+    public Faculty(String name, String color) {
         this.name = name;
         this.color = color;
     }

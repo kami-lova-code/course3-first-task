@@ -8,6 +8,7 @@ import ru.hogwarts.school.service.FacultyService;
 
 import java.util.Collection;
 
+
 @RestController
 @RequestMapping("/faculty")
 public class FacultyController {
@@ -24,7 +25,7 @@ public class FacultyController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<Faculty> getFaculty(@PathVariable long id) {
+    public ResponseEntity<Faculty> getFaculty(@PathVariable Long id) {
         Faculty faculty = facultyService.findFaculty(id);
         if (faculty == null) {
             return ResponseEntity.notFound().build();
@@ -34,11 +35,11 @@ public class FacultyController {
 
     @PutMapping
     public ResponseEntity<Faculty> editFaculty(@RequestBody Faculty faculty) {
-        Faculty foundfaculty = facultyService.editFaculty(faculty);
-        if (foundfaculty == null) {
+        Faculty foundFaculty = facultyService.editFaculty(faculty);
+        if (foundFaculty == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(foundfaculty);
+        return ResponseEntity.ok(foundFaculty);
     }
 
     @DeleteMapping("{id}")
@@ -47,13 +48,20 @@ public class FacultyController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/by-color")
-    public Collection<Faculty> findByColor(@RequestParam String color) {
-        return facultyService.findByColor(color);
+    @GetMapping("/by-name-or-color")
+    public Collection<Faculty> findByNameOrColor(@RequestParam String part) {
+        return facultyService.findByNameOrColor(part);
     }
+
+    @GetMapping("/{id}/students")
+    public ResponseEntity<Collection<Student>> getStudentsOfFaculty(@PathVariable Long id) {
+        return ResponseEntity.ok(facultyService.getStudentsOfFaculty(id));
+    }
+
 
     @GetMapping
     public Collection<Faculty> getAllFaculties() {
         return facultyService.getAllFaculties();
+
     }
 }
